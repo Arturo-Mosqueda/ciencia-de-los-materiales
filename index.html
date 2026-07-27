@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Laboratorio visual para comprender Ciencia de los Materiales con ejemplos resueltos paso a paso.">
+  <title>MateriaLab — Ciencia de los Materiales paso a paso</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="topbar">
+    <button class="brand" id="homeButton" type="button" aria-label="Volver al mapa de temas">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span><strong>MateriaLab</strong><small>Ciencia de los Materiales</small></span>
+    </button>
+    <div class="top-actions">
+      <button class="text-button" id="formulaButton" type="button" aria-haspopup="dialog">Formulario</button>
+      <button class="icon-button" id="themeButton" type="button" aria-label="Activar modo oscuro"><span aria-hidden="true">◐</span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="landing" id="landing" aria-labelledby="landingTitle">
+      <div class="landing-copy">
+        <p class="eyebrow">Laboratorio visual · aprende a tu ritmo</p>
+        <h1 id="landingTitle">Primero lo ves.<br>Después lo calculas.</h1>
+        <p class="landing-lead">Seis recorridos cortos convierten los problemas de tus apuntes en historias visuales. En cada pantalla aparece una sola idea: qué ocurre, qué datos importan, por qué funciona la fórmula y qué significa el resultado.</p>
+        <button class="primary-button" id="startButton" type="button">Comenzar por el esfuerzo <span aria-hidden="true">→</span></button>
+        <div class="method-strip" aria-label="Método de aprendizaje">
+          <span><b>1</b> Observa</span><i></i><span><b>2</b> Conecta</span><i></i><span><b>3</b> Calcula</span><i></i><span><b>4</b> Interpreta</span>
+        </div>
+      </div>
+      <figure class="landing-visual">
+        <img src="assets/tension-visual.png" alt="Probeta metálica que se alarga y adelgaza al aplicar tensión.">
+        <figcaption><span class="dot blue"></span> fuerza <span class="dot orange"></span> cambio de forma <span class="dot gray"></span> estado inicial</figcaption>
+      </figure>
+    </section>
+
+    <section class="topic-map" id="topicMap" aria-labelledby="mapTitle">
+      <div class="section-heading">
+        <p class="eyebrow">Ruta recomendada</p>
+        <h2 id="mapTitle">Una idea prepara la siguiente</h2>
+        <p>No son ejercicios para contestar. Son ejemplos resueltos que puedes avanzar, retroceder y volver a observar.</p>
+      </div>
+      <div class="topic-grid" id="topicGrid"></div>
+    </section>
+
+    <section class="lesson-shell" id="lessonShell" hidden aria-live="polite">
+      <nav class="station-nav" aria-label="Temas del recorrido">
+        <button class="map-button" id="mapButton" type="button"><span aria-hidden="true">←</span> Mapa</button>
+        <div class="station-track" id="stationTrack"></div>
+      </nav>
+
+      <div class="lesson-heading">
+        <div>
+          <p class="eyebrow" id="lessonKicker"></p>
+          <h1 id="lessonTitle"></h1>
+        </div>
+        <p id="lessonSubtitle"></p>
+      </div>
+
+      <div class="lesson-workspace">
+        <article class="board-image-panel">
+          <div class="board-image-header">
+            <div><small>Solución escrita</small><strong>Pizarrón paso a paso</strong></div>
+            <span id="stepCounter"></span>
+          </div>
+          <div class="solve-route" id="solveRoute" aria-label="Método para resolver problemas"></div>
+          <div class="board-formula-banner" id="boardFormulaBanner"></div>
+          <div class="board-canvas-wrap" id="boardCanvasWrap">
+            <svg id="boardSvg" class="board-svg" role="img" aria-labelledby="boardSvgTitle boardSvgDesc"></svg>
+          </div>
+          <span class="step-progress"><i id="stepProgress"></i></span>
+          <div class="step-controls">
+            <button class="secondary-button" id="prevButton" type="button"><span aria-hidden="true">←</span> Anterior</button>
+            <div class="step-dots" id="stepDots" aria-label="Pasos de la explicación"></div>
+            <button class="primary-button" id="nextButton" type="button">Siguiente <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+
+        <aside class="explanation-panel" aria-label="Explicación del paso actual">
+          <div class="explanation-header">
+            <div><small>Notas del profesor</small><strong>Entiende este paso</strong></div>
+            <span class="visual-status" id="visualStatus"></span>
+          </div>
+          <div class="explanation-copy">
+            <div class="step-content" id="stepContent"></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="lesson-footer">
+        <div><span id="visitedCount">0</span><small>temas vistos</small></div>
+        <button class="text-button" id="restartLesson" type="button">Reiniciar este tema</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="formula-dialog" id="formulaDialog">
+    <div class="dialog-heading">
+      <div><p class="eyebrow">Consulta rápida</p><h2>Formulario esencial</h2></div>
+      <button class="icon-button" id="closeFormula" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <p class="dialog-intro">Úsalo para recordar, no para adivinar. Cada fórmula indica qué representa y cuándo tiene sentido.</p>
+    <div class="formula-grid" id="formulaGrid"></div>
+  </dialog>
+
+  <noscript>Esta experiencia necesita JavaScript para mostrar cada explicación paso a paso.</noscript>
+  <script src="script.js"></script>
+</body>
+</html>
